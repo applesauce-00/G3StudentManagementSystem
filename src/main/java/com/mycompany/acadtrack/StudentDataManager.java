@@ -1,6 +1,6 @@
-package com.mycompany.g3studentmanagementsystem;
+package com.mycompany.acadtrack;
 
-import com.mycompany.g3studentmanagementsystem.databaseconnection.ConnectionString;
+import com.mycompany.acadtrack.databaseconnection.ConnectionString;
 import java.sql.*;
 import java.util.*;
 

@@ -1,8 +1,9 @@
-package com.mycompany.g3studentmanagementsystem;
+package com.mycompany.acadtrack;
 
-import javax.swing.*;
+import com.mycompany.acadtrack.ui.UITheme;
 import java.awt.*;
 import java.util.*;
+import javax.swing.*;
 
 public class BirthDatePanel extends JPanel {
 
@@ -11,32 +12,35 @@ public class BirthDatePanel extends JPanel {
     private JComboBox<Integer> cboYear;
 
     public BirthDatePanel() {
-
-        setLayout(null);
-        setPreferredSize(new Dimension(240, 30)); 
+        setLayout(new GridLayout(1, 3, 8, 0));
+        setOpaque(false);
+        setPreferredSize(new Dimension(260, 36));
 
         // MONTH
         String[] months = {
-                "01","02","03","04","05","06",
-                "07","08","09","10","11","12"
+                "01", "02", "03", "04", "05", "06",
+                "07", "08", "09", "10", "11", "12"
         };
 
         cboMonth = new JComboBox<>(months);
-        cboMonth.setBounds(0, 0, 60, 30);
+        UITheme.styleComboBox(cboMonth);
+        cboMonth.setToolTipText("Month");
         add(cboMonth);
-        
+
         // DAY
         cboDay = new JComboBox<>();
         for (int i = 1; i <= 31; i++) cboDay.addItem(i);
-        cboDay.setBounds(70, 0, 70, 30);
+        UITheme.styleComboBox(cboDay);
+        cboDay.setToolTipText("Day");
         add(cboDay);
-       
+
         // YEAR
         cboYear = new JComboBox<>();
         for (int y = Calendar.getInstance().get(Calendar.YEAR); y >= 1950; y--) {
             cboYear.addItem(y);
         }
-        cboYear.setBounds(150, 0, 80, 30);
+        UITheme.styleComboBox(cboYear);
+        cboYear.setToolTipText("Year");
         add(cboYear);
 
         // Auto adjust days on user interaction
@@ -86,16 +90,15 @@ public class BirthDatePanel extends JPanel {
         }
     }
 
-     // Pre-populates the birth date comboboxe using a database date string.
-     // birthDate Expected format: "YYYY-MM-DD"
-
+    // Pre-populates the birth date comboboxes using a database date string.
+    // birthDate Expected format: "YYYY-MM-DD"
     public void setBirthDate(String birthDate) {
         if (birthDate == null || birthDate.isEmpty()) {
             return;
         }
 
         try {
-            // Add hypens for "YYYY-MM-DD"
+            // Add hyphens for "YYYY-MM-DD"
             String[] parts = birthDate.split("-");
             if (parts.length == 3) {
                 int year = Integer.parseInt(parts[0]);
@@ -106,7 +109,7 @@ public class BirthDatePanel extends JPanel {
                 cboYear.setSelectedItem(year);
                 cboMonth.setSelectedItem(month);
 
-                // Selecting days from updated bounds 
+                // Selecting days from updated bounds
                 cboDay.setSelectedItem(day);
             }
         } catch (Exception e) {
@@ -118,7 +121,7 @@ public class BirthDatePanel extends JPanel {
     // GET FINAL DATE STRING
     public String getBirthDate() {
         if (cboDay.getSelectedItem() == null) return "";
-        
+
         int day = (Integer) cboDay.getSelectedItem();
         String month = (String) cboMonth.getSelectedItem();
         int year = (Integer) cboYear.getSelectedItem();

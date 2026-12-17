@@ -1,6 +1,6 @@
-package com.mycompany.g3studentmanagementsystem.attendancedatamanager;
+package com.mycompany.acadtrack.attendancedatamanager;
 
-import com.mycompany.g3studentmanagementsystem.databaseconnection.ConnectionString;
+import com.mycompany.acadtrack.databaseconnection.ConnectionString;
 import java.sql.*;
 import javax.swing.table.DefaultTableModel;
 import java.util.*;

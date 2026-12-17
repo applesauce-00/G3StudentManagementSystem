@@ -1,4 +1,4 @@
-package com.mycompany.g3studentmanagementsystem.databaseconnection;
+package com.mycompany.acadtrack.databaseconnection;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

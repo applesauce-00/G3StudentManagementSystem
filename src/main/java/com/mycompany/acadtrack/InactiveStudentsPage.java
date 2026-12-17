@@ -1,69 +1,90 @@
-package com.mycompany.g3studentmanagementsystem;
+package com.mycompany.acadtrack;
 
+import com.mycompany.acadtrack.databaseconnection.ConnectionString;
+import com.mycompany.acadtrack.ui.UITheme;
+import com.mycompany.acadtrack.ui.UITheme.ButtonVariant;
+import com.mycompany.acadtrack.ui.UITheme.ModernButton;
+import com.mycompany.acadtrack.ui.UITheme.RoundedPanel;
 import java.awt.*;
 import java.awt.event.*;
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
 import java.sql.*;
-import com.mycompany.g3studentmanagementsystem.databaseconnection.ConnectionString;
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableModel;
 
 public class InactiveStudentsPage extends JFrame implements ActionListener {
 
-    private JLabel lblIcon, lblTitle;
-    private JButton btnBack, btnActivate;
+    private ModernButton btnBack, btnActivate, btnSearch;
     private JTable tblStudent;
     private JScrollPane tableScroll;
     private JTextField txtSearchName;
-    private JButton btnSearch;
 
     private DefaultTableModel model;
 
     public InactiveStudentsPage() {
+        UITheme.configureFrame(this, "AcadTrack - Faculty Portal (Inactive Students)", 1024, 764, JFrame.EXIT_ON_CLOSE);
+        setLayout(new BorderLayout());
 
-        setTitle("FACULTY PORTAL - Inactive Students");
-        setSize(1024, 764);
-        setLayout(null);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
-        getContentPane().setBackground(new Color(235, 242, 250));
+        btnBack = new ModernButton("← Back", ButtonVariant.SECONDARY);
+        add(UITheme.createTopBar("Faculty Portal • Archive", "Inactive Students", null, btnBack), BorderLayout.NORTH);
 
-        lblIcon = new JLabel("🎓");
-        lblIcon.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 48));
-        lblIcon.setBounds(10, 10, 60, 60);
-        add(lblIcon);
+        JPanel workspace = new JPanel(new BorderLayout(20, 0));
+        workspace.setOpaque(false);
+        workspace.setBorder(new EmptyBorder(20, 24, 24, 24));
 
-        lblTitle = new JLabel("INACTIVE STUDENTS");
-        lblTitle.setFont(new Font("Arial", Font.BOLD, 22));
-        lblTitle.setBounds(80, 20, 300, 40);
-        add(lblTitle);
+        // Sidebar
+        RoundedPanel sidebar = new RoundedPanel(16, UITheme.BG_SURFACE, UITheme.BORDER);
+        sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
+        sidebar.setBorder(new EmptyBorder(18, 16, 18, 16));
+        sidebar.setPreferredSize(new Dimension(225, 0));
 
-        // Back button in top right
-        btnBack = new JButton("← BACK");
-        btnBack.setBounds(850, 20, 120, 40);
-        btnBack.setBackground(new Color(100, 100, 100));
-        btnBack.setForeground(Color.WHITE);
-        btnBack.setFont(new Font("Arial", Font.BOLD, 13));
-        add(btnBack);
+        JLabel searchSec = UITheme.createSectionLabel("FIND INACTIVE STUDENT");
+        searchSec.setAlignmentX(Component.LEFT_ALIGNMENT);
+        sidebar.add(searchSec);
+        sidebar.add(Box.createVerticalStrut(8));
 
-        // Search box
         txtSearchName = new JTextField();
         txtSearchName.setToolTipText("Search by last name");
-        txtSearchName.setBounds(20, 100, 160, 35);
-        add(txtSearchName);
+        UITheme.styleTextField(txtSearchName);
+        txtSearchName.setMaximumSize(new Dimension(Integer.MAX_VALUE, 38));
+        txtSearchName.setPreferredSize(new Dimension(190, 38));
+        txtSearchName.setAlignmentX(Component.LEFT_ALIGNMENT);
+        sidebar.add(txtSearchName);
+        sidebar.add(Box.createVerticalStrut(8));
 
-        btnSearch = new JButton("SEARCH");
-        btnSearch.setBounds(20, 140, 160, 40);
-        btnSearch.setBackground(new Color(52, 168, 235));
-        btnSearch.setForeground(Color.WHITE);
-        add(btnSearch);
+        btnSearch = createSidebarBtn("Search", ButtonVariant.PRIMARY);
+        sidebar.add(btnSearch);
+        sidebar.add(Box.createVerticalStrut(22));
 
-        // Activate button — sets is_active = 1 for selected student
-        btnActivate = new JButton("ACTIVATE");
-        btnActivate.setBounds(20, 200, 160, 40);
-        btnActivate.setBackground(new Color(60, 180, 100));
-        btnActivate.setForeground(Color.WHITE);
-        btnActivate.setFont(new Font("Arial", Font.BOLD, 13));
-        add(btnActivate);
+        JLabel actionSec = UITheme.createSectionLabel("ACCOUNT ACTION");
+        actionSec.setAlignmentX(Component.LEFT_ALIGNMENT);
+        sidebar.add(actionSec);
+        sidebar.add(Box.createVerticalStrut(8));
+
+        btnActivate = createSidebarBtn("Activate Student", ButtonVariant.SUCCESS);
+        sidebar.add(btnActivate);
+        sidebar.add(Box.createVerticalGlue());
+
+        workspace.add(sidebar, BorderLayout.WEST);
+
+        // Main Content Card
+        RoundedPanel contentCard = new RoundedPanel(16, UITheme.BG_SURFACE, UITheme.BORDER);
+        contentCard.setLayout(new BorderLayout(0, 14));
+        contentCard.setBorder(new EmptyBorder(20, 22, 22, 22));
+
+        JPanel cardHeader = new JPanel();
+        cardHeader.setOpaque(false);
+        cardHeader.setLayout(new BoxLayout(cardHeader, BoxLayout.Y_AXIS));
+        JLabel heading = new JLabel("Inactive Students");
+        heading.setFont(UITheme.FONT_TITLE);
+        heading.setForeground(UITheme.TEXT_PRIMARY);
+        JLabel subheading = new JLabel("Select an inactive student and click Activate Student to restore access");
+        subheading.setFont(UITheme.FONT_BODY);
+        subheading.setForeground(UITheme.TEXT_SECONDARY);
+        cardHeader.add(heading);
+        cardHeader.add(Box.createVerticalStrut(2));
+        cardHeader.add(subheading);
+        contentCard.add(cardHeader, BorderLayout.NORTH);
 
         model = new DefaultTableModel(
                 new Object[][]{},
@@ -86,21 +107,32 @@ public class InactiveStudentsPage extends JFrame implements ActionListener {
 
         tblStudent = new JTable(model);
         tblStudent.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        tableScroll = new JScrollPane(tblStudent);
+        UITheme.styleTable(tblStudent, tableScroll);
 
         // Hide STUDENT ID column
         tblStudent.getColumnModel().getColumn(0).setMinWidth(0);
         tblStudent.getColumnModel().getColumn(0).setMaxWidth(0);
         tblStudent.getColumnModel().getColumn(0).setWidth(0);
 
-        tableScroll = new JScrollPane(tblStudent);
-        tableScroll.setBounds(200, 100, 780, 550);
-        add(tableScroll);
+        contentCard.add(tableScroll, BorderLayout.CENTER);
+        workspace.add(contentCard, BorderLayout.CENTER);
+        add(workspace, BorderLayout.CENTER);
 
+        UITheme.bindEnterToButton(txtSearchName, btnSearch);
         btnBack.addActionListener(this);
         btnActivate.addActionListener(this);
         btnSearch.addActionListener(this);
 
         loadInactiveStudents();
+    }
+
+    private ModernButton createSidebarBtn(String text, ButtonVariant variant) {
+        ModernButton btn = new ModernButton(text, variant);
+        btn.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
+        btn.setPreferredSize(new Dimension(190, 40));
+        btn.setAlignmentX(Component.LEFT_ALIGNMENT);
+        return btn;
     }
 
     public void loadInactiveStudents() {
@@ -143,9 +175,7 @@ public class InactiveStudentsPage extends JFrame implements ActionListener {
         if (e.getSource() == btnBack) {
             new StudentManagerPage().setVisible(true);
             this.dispose();
-        }
-
-        else if (e.getSource() == btnSearch) {
+        } else if (e.getSource() == btnSearch) {
             String search = txtSearchName.getText().trim();
             if (search.isEmpty()) {
                 JOptionPane.showMessageDialog(this, "Please enter a last name to search.");
@@ -161,9 +191,7 @@ public class InactiveStudentsPage extends JFrame implements ActionListener {
                 }
             }
             JOptionPane.showMessageDialog(this, found ? "Student found!" : "Student not found!");
-        }
-
-        else if (e.getSource() == btnActivate) {
+        } else if (e.getSource() == btnActivate) {
             int selectedRow = tblStudent.getSelectedRow();
 
             if (selectedRow == -1) {

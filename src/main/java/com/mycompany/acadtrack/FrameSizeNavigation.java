@@ -1,4 +1,4 @@
-package com.mycompany.g3studentmanagementsystem;
+package com.mycompany.acadtrack;
 
 import javax.swing.JFrame;
 
