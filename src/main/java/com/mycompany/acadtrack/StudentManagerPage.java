@@ -45,7 +45,7 @@ public class StudentManagerPage extends JFrame implements ActionListener {
         RoundedPanel sidebar = new RoundedPanel(16, UITheme.BG_SURFACE, UITheme.BORDER);
         sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
         sidebar.setBorder(new EmptyBorder(18, 16, 18, 16));
-        sidebar.setPreferredSize(new Dimension(225, 0));
+        sidebar.setPreferredSize(new Dimension(235, 0));
 
         JLabel searchSec = UITheme.createSectionLabel("FIND STUDENT");
         searchSec.setAlignmentX(Component.LEFT_ALIGNMENT);

@@ -22,7 +22,7 @@ public class LandingPageGUI extends JFrame implements ActionListener {
         RoundedPanel card = new RoundedPanel(20, UITheme.BG_SURFACE, UITheme.BORDER);
         card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
         card.setBorder(new EmptyBorder(44, 52, 44, 52));
-        card.setPreferredSize(new Dimension(460, 440));
+        card.setPreferredSize(new Dimension(480, 450));
 
         BrandLogo logo = new BrandLogo(64);
         logo.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -68,7 +68,7 @@ public class LandingPageGUI extends JFrame implements ActionListener {
         card.add(Box.createVerticalGlue());
 
         JLabel footer = new JLabel("Select a role to sign in to your account");
-        footer.setFont(new Font(UITheme.FONT_FAMILY, Font.PLAIN, 12));
+        footer.setFont(new Font(UITheme.FONT_FAMILY, Font.PLAIN, 13));
         footer.setForeground(UITheme.TEXT_MUTED);
         footer.setAlignmentX(Component.CENTER_ALIGNMENT);
         card.add(footer);
