@@ -45,41 +45,47 @@ public final class UITheme {
     public static final Color WARNING_TEXT   = new Color(180, 83, 9);
 
     public static final Color TEXT_PRIMARY   = new Color(15, 23, 42);
-    public static final Color TEXT_SECONDARY = new Color(71, 85, 105);
-    public static final Color TEXT_MUTED     = new Color(148, 163, 184);
+    public static final Color TEXT_SECONDARY = new Color(51, 65, 85);
+    public static final Color TEXT_MUTED     = new Color(100, 116, 139);
 
     public static final Color ROW_STRIPE     = new Color(248, 250, 252);
     public static final Color ROW_SELECTION  = new Color(219, 234, 254);
 
     // Typography
-    public static final String FONT_FAMILY = "Segoe UI";
-    public static final Font FONT_DISPLAY    = new Font(FONT_FAMILY, Font.BOLD, 28);
-    public static final Font FONT_TITLE      = new Font(FONT_FAMILY, Font.BOLD, 20);
-    public static final Font FONT_SUBTITLE   = new Font(FONT_FAMILY, Font.PLAIN, 14);
-    public static final Font FONT_SECTION    = new Font(FONT_FAMILY, Font.BOLD, 11);
-    public static final Font FONT_LABEL      = new Font(FONT_FAMILY, Font.BOLD, 12);
-    public static final Font FONT_BODY       = new Font(FONT_FAMILY, Font.PLAIN, 13);
-    public static final Font FONT_BODY_BOLD  = new Font(FONT_FAMILY, Font.BOLD, 13);
-    public static final Font FONT_BUTTON     = new Font(FONT_FAMILY, Font.BOLD, 13);
-    public static final Font FONT_TABLE_HDR  = new Font(FONT_FAMILY, Font.BOLD, 12);
+    public static final String FONT_FAMILY = "Trebuchet MS";
+    public static final Font FONT_DISPLAY    = new Font(FONT_FAMILY, Font.BOLD, 30);
+    public static final Font FONT_TITLE      = new Font(FONT_FAMILY, Font.BOLD, 22);
+    public static final Font FONT_SUBTITLE   = new Font(FONT_FAMILY, Font.PLAIN, 15);
+    public static final Font FONT_SECTION    = new Font(FONT_FAMILY, Font.BOLD, 12);
+    public static final Font FONT_LABEL      = new Font(FONT_FAMILY, Font.BOLD, 13);
+    public static final Font FONT_BODY       = new Font(FONT_FAMILY, Font.PLAIN, 14);
+    public static final Font FONT_BODY_BOLD  = new Font(FONT_FAMILY, Font.BOLD, 14);
+    public static final Font FONT_BUTTON     = new Font(FONT_FAMILY, Font.BOLD, 14);
+    public static final Font FONT_TABLE_HDR  = new Font(FONT_FAMILY, Font.BOLD, 13);
 
     private UITheme() {}
 
     public static void initDefaults() {
-        System.setProperty("awt.useSystemAAFontSettings", "on");
+        System.setProperty("awt.useSystemAAFontSettings", "lcd");
         System.setProperty("swing.aatext", "true");
         try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
         } catch (Exception ignored) {}
 
         UIManager.put("Panel.background", BG_APP);
+        UIManager.put("Label.font", FONT_BODY);
+        UIManager.put("Button.font", FONT_BUTTON);
+        UIManager.put("TextField.font", FONT_BODY);
+        UIManager.put("PasswordField.font", FONT_BODY);
+        UIManager.put("Table.font", FONT_BODY);
+        UIManager.put("TableHeader.font", FONT_TABLE_HDR);
         UIManager.put("OptionPane.background", BG_SURFACE);
         UIManager.put("OptionPane.messageForeground", TEXT_PRIMARY);
         UIManager.put("OptionPane.messageFont", FONT_BODY);
         UIManager.put("OptionPane.buttonFont", FONT_BUTTON);
         UIManager.put("ToolTip.background", TEXT_PRIMARY);
         UIManager.put("ToolTip.foreground", Color.WHITE);
-        UIManager.put("ToolTip.font", new Font(FONT_FAMILY, Font.PLAIN, 12));
+        UIManager.put("ToolTip.font", new Font(FONT_FAMILY, Font.PLAIN, 13));
         UIManager.put("ComboBox.font", FONT_BODY);
     }
 
@@ -397,7 +403,7 @@ public final class UITheme {
         table.setFont(FONT_BODY);
         table.setForeground(TEXT_PRIMARY);
         table.setBackground(Color.WHITE);
-        table.setRowHeight(38);
+        table.setRowHeight(40);
         table.setShowVerticalLines(false);
         table.setShowHorizontalLines(true);
         table.setGridColor(new Color(241, 245, 249));
@@ -410,7 +416,7 @@ public final class UITheme {
         header.setFont(FONT_TABLE_HDR);
         header.setForeground(TEXT_SECONDARY);
         header.setBackground(BG_SUBTLE);
-        header.setPreferredSize(new Dimension(header.getPreferredSize().width, 40));
+        header.setPreferredSize(new Dimension(header.getPreferredSize().width, 42));
         header.setReorderingAllowed(false);
         header.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, BORDER));
 
@@ -490,10 +496,10 @@ public final class UITheme {
         titles.setOpaque(false);
         titles.setLayout(new BoxLayout(titles, BoxLayout.Y_AXIS));
         JLabel brand = new JLabel("AcadTrack");
-        brand.setFont(new Font(FONT_FAMILY, Font.BOLD, 16));
+        brand.setFont(new Font(FONT_FAMILY, Font.BOLD, 18));
         brand.setForeground(TEXT_PRIMARY);
         JLabel sub = new JLabel(portalLabel);
-        sub.setFont(new Font(FONT_FAMILY, Font.PLAIN, 12));
+        sub.setFont(new Font(FONT_FAMILY, Font.PLAIN, 13));
         sub.setForeground(TEXT_SECONDARY);
         titles.add(brand);
         titles.add(sub);
@@ -501,7 +507,7 @@ public final class UITheme {
 
         if (badgeText != null && !badgeText.isEmpty()) {
             JLabel badge = new JLabel(badgeText);
-            badge.setFont(new Font(FONT_FAMILY, Font.BOLD, 11));
+            badge.setFont(new Font(FONT_FAMILY, Font.BOLD, 12));
             badge.setForeground(PRIMARY_DARK);
             badge.setBackground(PRIMARY_LIGHT);
             badge.setOpaque(true);
@@ -523,7 +529,7 @@ public final class UITheme {
         if (rightAction != null) {
             JPanel rightWrap = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 2));
             rightWrap.setOpaque(false);
-            rightAction.setPreferredSize(new Dimension(110, 36));
+            rightAction.setPreferredSize(new Dimension(118, 38));
             rightWrap.add(rightAction);
             topBar.add(rightWrap, BorderLayout.EAST);
         }
@@ -544,7 +550,7 @@ public final class UITheme {
         JPanel navGroup = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 0));
         navGroup.setOpaque(false);
 
-        Dimension navSize = new Dimension(122, 36);
+        Dimension navSize = new Dimension(130, 38);
         btnAttendance.setPreferredSize(navSize);
         btnStudents.setPreferredSize(navSize);
         btnGrades.setPreferredSize(navSize);

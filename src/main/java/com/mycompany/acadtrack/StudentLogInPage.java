@@ -37,7 +37,7 @@ public class StudentLogInPage extends JFrame implements ActionListener {
         RoundedPanel card = new RoundedPanel(20, UITheme.BG_SURFACE, UITheme.BORDER);
         card.setLayout(new GridBagLayout());
         card.setBorder(new EmptyBorder(36, 44, 36, 44));
-        card.setPreferredSize(new Dimension(430, 440));
+        card.setPreferredSize(new Dimension(450, 460));
 
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.gridx = 0;
@@ -99,7 +99,7 @@ public class StudentLogInPage extends JFrame implements ActionListener {
         // Show password toggle
         chkShowPassword = new JCheckBox("Show password");
         UITheme.styleCheckBox(chkShowPassword);
-        chkShowPassword.setFont(new Font(UITheme.FONT_FAMILY, Font.PLAIN, 12));
+        chkShowPassword.setFont(new Font(UITheme.FONT_FAMILY, Font.PLAIN, 13));
         chkShowPassword.setForeground(UITheme.TEXT_SECONDARY);
         char defaultEcho = txtPassword.getEchoChar();
         chkShowPassword.addActionListener(ev ->

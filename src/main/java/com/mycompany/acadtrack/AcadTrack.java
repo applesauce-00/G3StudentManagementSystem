@@ -5,6 +5,11 @@ import javax.swing.SwingUtilities;
 
 public class AcadTrack {
 
+    static {
+        System.setProperty("awt.useSystemAAFontSettings", "lcd");
+        System.setProperty("swing.aatext", "true");
+    }
+
     public static void main(String[] args) {
         UITheme.initDefaults();
         SwingUtilities.invokeLater(() -> {
