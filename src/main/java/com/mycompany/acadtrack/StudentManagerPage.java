@@ -1,17 +1,21 @@
-package com.mycompany.g3studentmanagementsystem;
+package com.mycompany.acadtrack;
 
+import com.mycompany.acadtrack.databaseconnection.ConnectionString;
+import com.mycompany.acadtrack.ui.UITheme;
+import com.mycompany.acadtrack.ui.UITheme.ButtonVariant;
+import com.mycompany.acadtrack.ui.UITheme.ModernButton;
+import com.mycompany.acadtrack.ui.UITheme.RoundedPanel;
 import java.awt.*;
 import java.awt.event.*;
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
 import java.sql.*;
-import com.mycompany.g3studentmanagementsystem.databaseconnection.ConnectionString;
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableModel;
 
 public class StudentManagerPage extends JFrame implements ActionListener {
 
-    private JLabel lblIcon, lblTitle;
-    private JButton btnAttendance, btnStudents, btnGrades, btnSignOut;
-    private JButton btnSearch, btnAdd, btnEdit, btnInactive;
+    private ModernButton btnAttendance, btnStudents, btnGrades, btnSignOut;
+    private ModernButton btnSearch, btnAdd, btnEdit, btnInactive;
     private JTable tblStudent;
     private JScrollPane tableScroll;
     private JTextField txtSearchName;
@@ -19,78 +23,85 @@ public class StudentManagerPage extends JFrame implements ActionListener {
     private DefaultTableModel model;
 
     public StudentManagerPage() {
+        UITheme.configureFrame(this, "AcadTrack - Faculty Portal (Student Manager)", 1024, 764, JFrame.EXIT_ON_CLOSE);
+        setLayout(new BorderLayout());
 
-        setTitle("FACULTY PORTAL - Student Manager");
-        setSize(1024, 764);
-        setLayout(null);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
-        getContentPane().setBackground(new Color(235, 242, 250));
-
-        lblIcon = new JLabel("🎓");
-        lblIcon.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 48));
-        lblIcon.setBounds(10, 10, 60, 60);
-        add(lblIcon);
-
-        lblTitle = new JLabel("FACULTY PORTAL");
-        lblTitle.setFont(new Font("Arial", Font.BOLD, 22));
-        lblTitle.setBounds(80, 20, 200, 40);
-        add(lblTitle);
-
-        btnAttendance = new JButton("ATTENDANCE");
-        btnAttendance.setBounds(300, 20, 120, 40);
-        btnAttendance.setBackground(new Color(52, 168, 235));
-        btnAttendance.setForeground(Color.WHITE);
-        add(btnAttendance);
-
-        btnStudents = new JButton("STUDENTS");
+        // Top Navigation Bar
+        btnAttendance = new ModernButton("Attendance", ButtonVariant.NAV);
+        btnStudents = new ModernButton("Students", ButtonVariant.NAV_ACTIVE);
         btnStudents.setEnabled(false);
-        btnStudents.setBounds(430, 20, 120, 40);
-        btnStudents.setBackground(new Color(35, 132, 189));
-        btnStudents.setForeground(Color.WHITE);
-        add(btnStudents);
+        btnGrades = new ModernButton("Grades", ButtonVariant.NAV);
+        btnSignOut = new ModernButton("Sign Out", ButtonVariant.DANGER);
 
-        btnGrades = new JButton("GRADES");
-        btnGrades.setBounds(560, 20, 120, 40);
-        btnGrades.setBackground(new Color(52, 168, 235));
-        btnGrades.setForeground(Color.WHITE);
-        add(btnGrades);
+        add(UITheme.createFacultyTopBar(SessionManager.subject, btnAttendance, btnStudents, btnGrades, btnSignOut),
+                BorderLayout.NORTH);
 
-        btnSignOut = new JButton("Sign Out");
-        btnSignOut.setBounds(850, 20, 120, 40);
-        btnSignOut.setBackground(new Color(224, 69, 52));
-        btnSignOut.setForeground(Color.WHITE);
-        add(btnSignOut);
+        // Workspace
+        JPanel workspace = new JPanel(new BorderLayout(20, 0));
+        workspace.setOpaque(false);
+        workspace.setBorder(new EmptyBorder(20, 24, 24, 24));
+
+        // Left Action Sidebar
+        RoundedPanel sidebar = new RoundedPanel(16, UITheme.BG_SURFACE, UITheme.BORDER);
+        sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
+        sidebar.setBorder(new EmptyBorder(18, 16, 18, 16));
+        sidebar.setPreferredSize(new Dimension(225, 0));
+
+        JLabel searchSec = UITheme.createSectionLabel("FIND STUDENT");
+        searchSec.setAlignmentX(Component.LEFT_ALIGNMENT);
+        sidebar.add(searchSec);
+        sidebar.add(Box.createVerticalStrut(8));
 
         txtSearchName = new JTextField();
         txtSearchName.setToolTipText("Search by last name");
-        txtSearchName.setBounds(20, 100, 160, 35);
-        add(txtSearchName);
+        UITheme.styleTextField(txtSearchName);
+        txtSearchName.setMaximumSize(new Dimension(Integer.MAX_VALUE, 38));
+        txtSearchName.setPreferredSize(new Dimension(190, 38));
+        txtSearchName.setAlignmentX(Component.LEFT_ALIGNMENT);
+        sidebar.add(txtSearchName);
+        sidebar.add(Box.createVerticalStrut(8));
 
-        btnSearch = new JButton("SEARCH STUDENT");
-        btnSearch.setBounds(20, 140, 160, 40);
-        btnSearch.setBackground(new Color(52, 168, 235));
-        btnSearch.setForeground(Color.WHITE);
-        add(btnSearch);
+        btnSearch = createSidebarBtn("Search Student", ButtonVariant.PRIMARY);
+        sidebar.add(btnSearch);
+        sidebar.add(Box.createVerticalStrut(22));
 
-        btnAdd = new JButton("ADD STUDENT");
-        btnAdd.setBounds(20, 200, 160, 40);
-        btnAdd.setBackground(new Color(52, 168, 235));
-        btnAdd.setForeground(Color.WHITE);
-        add(btnAdd);
+        JLabel actionsSec = UITheme.createSectionLabel("MANAGE ROSTER");
+        actionsSec.setAlignmentX(Component.LEFT_ALIGNMENT);
+        sidebar.add(actionsSec);
+        sidebar.add(Box.createVerticalStrut(8));
 
-        btnEdit = new JButton("EDIT STUDENT");
-        btnEdit.setBounds(20, 250, 160, 40);
-        btnEdit.setBackground(new Color(52, 168, 235));
-        btnEdit.setForeground(Color.WHITE);
-        add(btnEdit);
+        btnAdd = createSidebarBtn("+ Add Student", ButtonVariant.SUCCESS);
+        sidebar.add(btnAdd);
+        sidebar.add(Box.createVerticalStrut(8));
 
-        // Button to open Inactive Students list
-        btnInactive = new JButton("INACTIVE LIST");
-        btnInactive.setBounds(20, 360, 160, 40);
-        btnInactive.setBackground(new Color(224, 69, 52));
-        btnInactive.setForeground(Color.WHITE);
-        add(btnInactive);
+        btnEdit = createSidebarBtn("Edit Selected", ButtonVariant.SECONDARY);
+        sidebar.add(btnEdit);
+
+        sidebar.add(Box.createVerticalGlue());
+
+        btnInactive = createSidebarBtn("Inactive List", ButtonVariant.DANGER);
+        sidebar.add(btnInactive);
+
+        workspace.add(sidebar, BorderLayout.WEST);
+
+        // Main Content Card
+        RoundedPanel contentCard = new RoundedPanel(16, UITheme.BG_SURFACE, UITheme.BORDER);
+        contentCard.setLayout(new BorderLayout(0, 14));
+        contentCard.setBorder(new EmptyBorder(20, 22, 22, 22));
+
+        JPanel cardHeader = new JPanel();
+        cardHeader.setOpaque(false);
+        cardHeader.setLayout(new BoxLayout(cardHeader, BoxLayout.Y_AXIS));
+        JLabel heading = new JLabel("Active Students");
+        heading.setFont(UITheme.FONT_TITLE);
+        heading.setForeground(UITheme.TEXT_PRIMARY);
+        JLabel subheading = new JLabel("Select or double-click a student row to edit their record");
+        subheading.setFont(UITheme.FONT_BODY);
+        subheading.setForeground(UITheme.TEXT_SECONDARY);
+        cardHeader.add(heading);
+        cardHeader.add(Box.createVerticalStrut(2));
+        cardHeader.add(subheading);
+        contentCard.add(cardHeader, BorderLayout.NORTH);
 
         model = new DefaultTableModel(
                 new Object[][]{},
@@ -112,16 +123,32 @@ public class StudentManagerPage extends JFrame implements ActionListener {
         };
 
         tblStudent = new JTable(model);
+        tblStudent.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        tableScroll = new JScrollPane(tblStudent);
+        UITheme.styleTable(tblStudent, tableScroll);
+
+        // Hide STUDENT ID column (must be after styleTable/model set)
         tblStudent.getColumnModel().getColumn(0).setMinWidth(0);
         tblStudent.getColumnModel().getColumn(0).setMaxWidth(0);
         tblStudent.getColumnModel().getColumn(0).setWidth(0);
 
-        tableScroll = new JScrollPane(tblStudent);
-        tableScroll.setBounds(200, 100, 780, 550);
-        add(tableScroll);
+        // Double-click row to edit
+        tblStudent.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if (e.getClickCount() == 2 && tblStudent.getSelectedRow() != -1) {
+                    btnEdit.doClick();
+                }
+            }
+        });
+
+        contentCard.add(tableScroll, BorderLayout.CENTER);
+        workspace.add(contentCard, BorderLayout.CENTER);
+        add(workspace, BorderLayout.CENTER);
 
         loadStudents();
 
+        UITheme.bindEnterToButton(txtSearchName, btnSearch);
         btnAdd.addActionListener(this);
         btnEdit.addActionListener(this);
         btnSearch.addActionListener(this);
@@ -129,6 +156,14 @@ public class StudentManagerPage extends JFrame implements ActionListener {
         btnAttendance.addActionListener(this);
         btnGrades.addActionListener(this);
         btnSignOut.addActionListener(this);
+    }
+
+    private ModernButton createSidebarBtn(String text, ButtonVariant variant) {
+        ModernButton btn = new ModernButton(text, variant);
+        btn.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
+        btn.setPreferredSize(new Dimension(190, 40));
+        btn.setAlignmentX(Component.LEFT_ALIGNMENT);
+        return btn;
     }
 
     public void loadStudents() {
@@ -183,7 +218,7 @@ public class StudentManagerPage extends JFrame implements ActionListener {
         return (row != -1) ? tblStudent.getValueAt(row, 0).toString() : "";
     }
 
-    // Routes to the attendance page matching the logged-in faculty's subject 
+    // Routes to the attendance page matching the logged-in faculty's subject
     private void navigateToAttendance() {
         switch (SessionManager.subject.toUpperCase()) {
             case "MATH":
@@ -205,9 +240,7 @@ public class StudentManagerPage extends JFrame implements ActionListener {
         if (e.getSource() == btnAdd) {
             new AddStudentPage().setVisible(true);
             this.setVisible(false);
-        }
-
-        else if (e.getSource() == btnSearch) {
+        } else if (e.getSource() == btnSearch) {
             String search = txtSearchName.getText().trim();
             if (search.isEmpty()) {
                 JOptionPane.showMessageDialog(this, "Please enter a last name to search.");
@@ -223,9 +256,7 @@ public class StudentManagerPage extends JFrame implements ActionListener {
                 }
             }
             JOptionPane.showMessageDialog(this, found ? "Student found!" : "Student not found!");
-        }
-
-        else if (e.getSource() == btnEdit) {
+        } else if (e.getSource() == btnEdit) {
             String lastName = txtSearchName.getText().trim();
             Student s = null;
 
@@ -249,23 +280,15 @@ public class StudentManagerPage extends JFrame implements ActionListener {
             );
             esp.setVisible(true);
             this.setVisible(false);
-        }
-
-        else if (e.getSource() == btnInactive) {
+        } else if (e.getSource() == btnInactive) {
             new InactiveStudentsPage().setVisible(true);
             this.setVisible(false);
-        }
-
-        else if (e.getSource() == btnAttendance) {
+        } else if (e.getSource() == btnAttendance) {
             navigateToAttendance();
-        }
-
-        else if (e.getSource() == btnGrades) {
+        } else if (e.getSource() == btnGrades) {
             new GradesManagerPage().setVisible(true);
             this.setVisible(false);
-        }
-
-        else if (e.getSource() == btnSignOut) {
+        } else if (e.getSource() == btnSignOut) {
             SessionManager.clear(); // clear faculty session on logout
             new LandingPageGUI().setVisible(true);
             this.setVisible(false);

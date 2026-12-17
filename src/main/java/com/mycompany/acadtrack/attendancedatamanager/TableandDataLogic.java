@@ -1,6 +1,6 @@
-package com.mycompany.g3studentmanagementsystem.attendancedatamanager;
+package com.mycompany.acadtrack.attendancedatamanager;
 
-import com.mycompany.g3studentmanagementsystem.attendancedatamanager.AttendanceDataManager;
+import com.mycompany.acadtrack.attendancedatamanager.AttendanceDataManager;
 import javax.swing.*;
 import javax.swing.table.*;
 

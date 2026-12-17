@@ -1,10 +1,10 @@
-package com.mycompany.g3studentmanagementsystem;
+package com.mycompany.acadtrack;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import com.mycompany.g3studentmanagementsystem.databaseconnection.ConnectionString;
+import com.mycompany.acadtrack.databaseconnection.ConnectionString;
 
 public class GradesDataManager {
 

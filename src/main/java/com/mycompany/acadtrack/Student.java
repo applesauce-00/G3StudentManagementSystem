@@ -1,4 +1,4 @@
-package com.mycompany.g3studentmanagementsystem;
+package com.mycompany.acadtrack;
 
 public class Student {
 
